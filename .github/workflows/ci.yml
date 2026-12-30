@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [drylikov]
+  pull_request:
+    branches: [drylikov]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check shell script syntax and lint
+        run: |
+          bash -n Scripts/nudge_assets.sh
+          shellcheck Scripts/nudge_assets.sh
+
+      - name: Validate JSON configs
+        run: |
+          jq empty Configs/*.json
+
+      - name: Validate mobileconfig XML
+        run: |
+          python3 -c "import xml.etree.ElementTree as ET; ET.parse('Configs/Nudge - Configuration.mobileconfig')"
