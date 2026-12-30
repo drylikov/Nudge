@@ -1,18 +1,18 @@
-if [ -d "/Users/Shared/nudge/" ] ; then
-    echo "Nudge directory exists, skipping creation"
-else
-    echo "Creating Directory: /Users/Shared/nudge/"
-    mkdir -p "/Users/Shared/nudge/"
+#!/usr/bin/env bash
+set -euo pipefail
 
-    if [ -d "/Users/Shared/nudge/" ] ; then
-        echo "Asset directory exists, Good to go."
-    else
-        echo "Asset directory does not exist, something went wrong."
-        exit 1
-    fi
+DEST_DIR="/Users/Shared/nudge"
+
+if [ -d "$DEST_DIR" ]; then
+  echo "Nudge directory exists, skipping creation"
+else
+  echo "Creating directory: $DEST_DIR"
+  mkdir -p "$DEST_DIR"
+  echo "Asset directory created successfully."
 fi
 
-#Grab latest asset images
+# Grab latest asset images
 echo "Downloading latest asset images"
-/usr/bin/curl "https://raw.githubusercontent.com/vercel/nudge/main/Assets/vercelmdm_dk.png" -o "/Users/Shared/nudge/vercelmdm_dk.png"
-/usr/bin/curl "https://raw.githubusercontent.com/vercel/nudge/main/Assets/vercelmdm_lt.png" -o "/Users/Shared/nudge/vercelmdm_lt.png"
+/usr/bin/curl -fsSL "https://raw.githubusercontent.com/vercel/nudge/main/Assets/vercelmdm_dk.png" -o "$DEST_DIR/vercelmdm_dk.png"
+/usr/bin/curl -fsSL "https://raw.githubusercontent.com/vercel/nudge/main/Assets/vercelmdm_lt.png" -o "$DEST_DIR/vercelmdm_lt.png"
+echo "Done."
